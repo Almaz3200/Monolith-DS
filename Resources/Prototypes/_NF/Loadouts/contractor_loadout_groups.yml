@@ -881,6 +881,7 @@
   - ContractorFlashlightLantern
   - ContractorCardBoxBlack
   - ContractorWristwatch
+  - WGPlanetTimepiece # WOLFGATE(Planets): planetary clock and weather HUD.
   - ContractorWristwatchGold
   - ContractorSilverRing
   - ContractorGoldRing
@@ -931,7 +932,7 @@
   loadouts:
   - ContractorEncryptionKeyTraffic
   - ContractorEncryptionKeyMedical
-  - ContractorEncryptionKeyCargo
+#  - ContractorEncryptionKeyCargo # LuaM: no supply key
   - ContractorEncryptionKeyEngineering
   - ContractorEncryptionKeyScience
   fallbacks:
