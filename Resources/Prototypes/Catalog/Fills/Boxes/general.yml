@@ -306,7 +306,15 @@
       components:
       - EncryptionKey
 
-# LuaM: BoxEncryptionKeyCargo removed, no supply key
+- type: entity
+  name: cargo encryption key box
+  parent: BoxEncryptionKeyPassenger
+  id: BoxEncryptionKeyCargo
+  components:
+  - type: StorageFill
+    contents:
+      - id: EncryptionKeyCargo
+        amount: 4
 
 - type: entity
   name: engineering encryption key box

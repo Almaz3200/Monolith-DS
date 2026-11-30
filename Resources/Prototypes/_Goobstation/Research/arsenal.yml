@@ -9,8 +9,6 @@
   - WeaponSubMachineSmart
   - MagazineSmart
   - MagazineSmartLMG
-  - AmmoBoxSmart # LuaM
-  - AmmoBoxSmartBig # LuaM
   - ASMGTUniversallyHostile
   technologyPrerequisites:
   - BasicParts

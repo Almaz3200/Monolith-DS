@@ -1,5 +1,4 @@
 using System.Numerics;
-using System.Runtime.InteropServices; // LuaM
 using Content.Client._LuaM.Shuttles; // LuaM
 using Content.Client.UserInterface.Controls;
 using Content.Shared._LuaM.Shuttles; // LuaM
@@ -26,14 +25,14 @@ namespace Content.Client.Shuttles.UI;
 [Virtual]
 public partial class BaseShuttleControl : MapGridControl
 {
-//    [Dependency] private IParallelManager _parallel = default!; // Commented by LuaM: DrawGrid no longer transforms vertices on the CPU
+    [Dependency] private IParallelManager _parallel = default!;
     [Dependency] private ITileDefinitionManager _tileDef = default!; // Mono
     protected readonly EntityLookupSystem _lookup; // Mono
     protected readonly SharedMapSystem Maps;
 
     protected readonly Font Font;
 
-//    private GridDrawJob _drawJob; // Commented by LuaM
+    private GridDrawJob _drawJob;
 
     // Cache grid drawing data as it can be expensive to build
 //    public readonly Dictionary<EntityUid, GridDrawData> GridData = new(); // Commented by LuaM
@@ -49,7 +48,7 @@ public partial class BaseShuttleControl : MapGridControl
     private readonly Dictionary<Vector2, int> _edgeStarts = new(); // LuaM
     private readonly HashSet<int> _mergedEdges = new(); // LuaM
 
-//    private Vector2[] _allVertices = Array.Empty<Vector2>(); // Commented by LuaM
+    private Vector2[] _allVertices = Array.Empty<Vector2>();
 
     private (DirectionFlag, Vector2i)[] _neighborDirections;
 
@@ -65,12 +64,10 @@ public partial class BaseShuttleControl : MapGridControl
         _lookup = EntManager.System<EntityLookupSystem>(); // Mono
         Font = new VectorFont(IoCManager.Resolve<IResourceCache>().GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 12);
 
-// LuaM-start: GridDrawJob removed
-//        _drawJob = new GridDrawJob()
-//        {
-//            ScaledVertices = _allVertices,
-//        };
-// LuaM-end
+        _drawJob = new GridDrawJob()
+        {
+            ScaledVertices = _allVertices,
+        };
 
         _neighborDirections = new (DirectionFlag, Vector2i)[4];
 
@@ -433,8 +430,8 @@ public partial class BaseShuttleControl : MapGridControl
     protected void DrawGrid(DrawingHandleScreen handle, Matrix3x2 gridToView, Entity<MapGridComponent> grid, Color color, float alpha = 0.01f, bool drawFill = false)
     {
         var rator = Maps.GetAllTiles(grid.Owner, grid.Comp);
-//        var minimapScale = MinimapScale; // Commented by LuaM: unused, vertices are transformed by the handle
-//        var midpoint = MidPointVector; // LuaM: new Vector2(MidPoint, MidPoint) > MidPointVector, the radar can be non-square now // Commented by LuaM: unused
+        var minimapScale = MinimapScale;
+        var midpoint = MidPointVector; // LuaM: new Vector2(MidPoint, MidPoint) > MidPointVector, the radar can be non-square now
         var tileSize = grid.Comp.TileSize;
 
         // Check if we even have data
@@ -655,32 +652,37 @@ public partial class BaseShuttleControl : MapGridControl
             gridData.LastBuild = grid.Comp.LastTileModifiedTick;
         }
 
-// LuaM-start: vertices are drawn in grid space through the handle transform, the GPU moves them into the view.
-// Every vertex of the grid (fill and edges) used to be transformed on the CPU on every call, even the half that wasn't drawn.
-        var gridVertices = CollectionsMarshal.AsSpan(gridData.Vertices);
-        var drawStart = drawFill ? 0 : gridData.EdgeIndex;
-        var drawEnd = drawFill ? gridData.EdgeIndex : gridVertices.Length;
-        if (drawEnd <= drawStart)
-            return;
+        var totalData = gridData.Vertices.Count;
+        var triCount = gridData.EdgeIndex;
+        var edgeCount = totalData - gridData.EdgeIndex;
+        Extensions.EnsureLength(ref _allVertices, totalData);
 
-        var topology = drawFill ? DrawPrimitiveTopology.TriangleList : DrawPrimitiveTopology.LineList;
-        var drawColor = drawFill
-            ? Color.ToSrgb(Color.InterpolateBetween(BackingColor, color, alpha)).WithAlpha(1f)
-            : color;
+        _drawJob.MidPoint = midpoint;
+        _drawJob.Matrix = gridToView;
+        _drawJob.MinimapScale = minimapScale;
+        _drawJob.Vertices = gridData.Vertices;
+        _drawJob.ScaledVertices = _allVertices;
 
-        var oldTransform = handle.GetTransform();
-        handle.SetTransform(gridToView * oldTransform);
+        _parallel.ProcessNow(_drawJob, totalData);
 
-        // DrawPrimitives copies the vertices onto the stack, so a big grid goes in parts. The size divides by 2 and 3.
-        const int BatchSize = 3 * 4096;
-        for (var batchStart = drawStart; batchStart < drawEnd; batchStart += BatchSize)
+        if (drawFill)
         {
-            handle.DrawPrimitives(topology, gridVertices.Slice(batchStart, Math.Min(BatchSize, drawEnd - batchStart)), drawColor);
-        }
+            const float BatchSize = 3f * 4096;
+            var fillColor = Color.ToSrgb(Color.InterpolateBetween(BackingColor, color, alpha)).WithAlpha(1f);
 
-        handle.SetTransform(oldTransform);
+            for (var i = 0; i < Math.Ceiling(triCount / BatchSize); i++)
+            {
+                var start = (int)(i * BatchSize);
+                var end = (int)Math.Min(triCount, start + BatchSize);
+                var count = end - start;
+                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, new Span<Vector2>(_allVertices, start, count), fillColor);
+            }
+        }
+        else
+        {
+            handle.DrawPrimitives(DrawPrimitiveTopology.LineList, new Span<Vector2>(_allVertices, gridData.EdgeIndex, edgeCount), color);
+        }
     }
-// LuaM-end
 
     private static int GetDirIndex(Vector2i dir)
     {
@@ -691,24 +693,22 @@ public partial class BaseShuttleControl : MapGridControl
         return Math.Abs(dir.Y) * 2 + (dir.X + dir.Y + 1) / 2;
     }
 
-// LuaM-start: GridDrawJob removed, DrawGrid no longer transforms vertices on the CPU
-//    private record struct GridDrawJob : IParallelRobustJob
-//    {
-//        public int BatchSize => 64;
-//
-//        public float MinimapScale;
-//        public Vector2 MidPoint;
-//        public Matrix3x2 Matrix;
-//
-//        public List<Vector2> Vertices;
-//        public Vector2[] ScaledVertices;
-//
-//        public void Execute(int index)
-//        {
-//            ScaledVertices[index] = Vector2.Transform(Vertices[index], Matrix);
-//        }
-//    }
-// LuaM-end
+    private record struct GridDrawJob : IParallelRobustJob
+    {
+        public int BatchSize => 64;
+
+        public float MinimapScale;
+        public Vector2 MidPoint;
+        public Matrix3x2 Matrix;
+
+        public List<Vector2> Vertices;
+        public Vector2[] ScaledVertices;
+
+        public void Execute(int index)
+        {
+            ScaledVertices[index] = Vector2.Transform(Vertices[index], Matrix);
+        }
+    }
 }
 
 public sealed class GridDrawData

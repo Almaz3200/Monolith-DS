@@ -7,7 +7,6 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Shared.Tiles; // Frontier
-using Content.Shared._WG.Planets; // WOLFGATE(Planets)
 
 namespace Content.Shared.Maps;
 
@@ -189,18 +188,7 @@ public sealed partial class TileSystem : EntitySystem
         }
 
         var plating = _tileDefinitionManager[tileDef.BaseTurf];
-        // WOLFGATE(Planets) START: lattice laid on a planet's ground gives the ground back, not a hole through the world.
-        var restored = new Tile(plating.TileId);
-
-        if (plating.ID == ContentTileDefinition.SpaceID
-            && TryComp<WGPlanetBuiltTilesComponent>(gridUid, out var built)
-            && built.Underlay.Remove(tileRef.GridIndices, out var under))
-        {
-            restored = under;
-        }
-
-        _maps.SetTile(gridUid, mapGrid, tileRef.GridIndices, restored);
-        // WOLFGATE END
+        _maps.SetTile(gridUid, mapGrid, tileRef.GridIndices, new Tile(plating.TileId));
 
         return true;
     }

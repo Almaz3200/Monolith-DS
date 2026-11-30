@@ -236,7 +236,7 @@ public partial class SharedBodySystem
         BodyPartComponent? rootPart = null)
     {
         if (!Resolve(id, ref body, logMissing: false)
-            || body.RootContainer?.ContainedEntity is null // LuaM
+            || body.RootContainer.ContainedEntity is null
             || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
         {
             yield break;
@@ -260,7 +260,9 @@ public partial class SharedBodySystem
     {
         if (id is null
             || !Resolve(id.Value, ref body, logMissing: false)
-            || body.RootContainer?.ContainedEntity is null // LuaM: the container only exists after ComponentInit
+            || body.RootContainer.ContainedEntity is null
+            || body is null // Shitmed Change
+            || body.RootContainer == default // Shitmed Change
             || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
         {
             yield break;
@@ -299,7 +301,7 @@ public partial class SharedBodySystem
         BodyComponent? body = null)
     {
         if (!Resolve(bodyId, ref body, logMissing: false)
-            || body.RootContainer?.ContainedEntity is null) // LuaM
+            || body.RootContainer.ContainedEntity is null)
         {
             yield break;
         }

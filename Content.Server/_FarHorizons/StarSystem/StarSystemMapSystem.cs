@@ -33,7 +33,6 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
 
     public void SetSystem(Entity<StarSystemMapComponent> ent, ProtoId<StarSystemPrototype> system)
     {
-        system = _wgPlanets.SectorLayout(system); // LuaM: clients reconstruct the same layout from this ID
         ent.Comp.System = system;
         ent.Comp.StarSystem = BuildPlanetarySystem(system);
         Dirty(ent);
@@ -53,7 +52,6 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
             var coords = new EntityCoordinates(ent, ent.Comp.StarSystem.Star.Position);
             var spawned = SpawnAtPosition(starEnt.ID, coords);
             _metadata.SetEntityName(spawned, ent.Comp.StarSystem.Star.Name);
-            WgPinBody(ent, spawned, ent.Comp.StarSystem.Star.Position); // WOLFGATE(Planets): keep the star off hulls that arrive on top of it.
             _pvs.AddGlobalOverride(spawned);
         }
 
@@ -65,7 +63,6 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
                 var spawnedPlanet = SpawnAtPosition(planetEnt.ID, planetCoords);
                 _metadata.SetEntityName(spawnedPlanet, planet.Name);
                 _pvs.AddGlobalOverride(spawnedPlanet);
-                WgPlanetSpawned(ent, spawnedPlanet, planet); // WOLFGATE(Planets): register sector bodies that have a Wolfgate surface.
             }
         }
     }

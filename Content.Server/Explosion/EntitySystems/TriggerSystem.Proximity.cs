@@ -128,10 +128,10 @@ public sealed partial class TriggerSystem
         var query = EntityQueryEnumerator<TriggerOnProximityComponent>();
         while (query.MoveNext(out var uid, out var trigger))
         {
-            if (trigger.NextVisualUpdate != TimeSpan.Zero && curTime >= trigger.NextVisualUpdate) // LuaM
+            if (curTime >= trigger.NextVisualUpdate)
             {
                 // Update the visual state once the animation is done.
-                trigger.NextVisualUpdate = TimeSpan.Zero; // LuaM
+                trigger.NextVisualUpdate = TimeSpan.MaxValue;
                 SetProximityAppearance(uid, trigger);
             }
 

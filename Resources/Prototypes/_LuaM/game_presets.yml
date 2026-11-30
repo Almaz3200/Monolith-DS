@@ -8,6 +8,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
+  - BluespaceDungeonEventScheduler
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation

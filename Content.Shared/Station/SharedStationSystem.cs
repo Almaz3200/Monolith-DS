@@ -34,21 +34,16 @@ public abstract partial class SharedStationSystem : EntitySystem
             return null;
 
         EntityUid? largestGrid = null;
-        // LuaM-start
-        var largestArea = 0.0f;
+        Box2 largestBounds = new Box2();
 
         foreach (var gridUid in ent.Comp.Grids)
         {
-            if (!TryComp<MapGridComponent>(gridUid, out var grid))
+            if (!TryComp<MapGridComponent>(gridUid, out var grid) ||
+                grid.LocalAABB.Size.LengthSquared() < largestBounds.Size.LengthSquared())
                 continue;
 
-            var gridArea = Box2.Area(grid.LocalAABB);
-            if (gridArea < largestArea)
-                continue;
-
-            largestArea = gridArea;
+            largestBounds = grid.LocalAABB;
             largestGrid = gridUid;
-        // LuaM-end
         }
 
         return largestGrid;

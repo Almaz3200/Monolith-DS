@@ -246,7 +246,7 @@
     - WeaponCaseShortAnaconda # Mono
     - WeaponCaseLongM90Expedition
     - WeaponCaseLongC20r
-    # - WeaponCaseLongBulldog # LuaM: Bulldog is Nordfall Vanguard only
+    - WeaponCaseLongBulldog
     - WeaponCaseLongVulcanExpedition
     - WeaponCaseMla73 # Mono
     - Type35Flatpack
@@ -413,7 +413,7 @@
       color: red
   - type: RandomSpawner
     prototypes:
-    # - WeaponCaseLongBulldog # LuaM: Bulldog is Nordfall Vanguard only
+    - WeaponCaseLongBulldog
     - WeaponCaseLongAtreidesExpedition
     - WeaponCaseLongLauncherRocketExpedition
     - WeaponCaseLongLauncherChinaLake

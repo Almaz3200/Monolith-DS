@@ -107,6 +107,7 @@ public sealed partial class ContentAudioSystem
     private const float InitialStationMusicTimeToDrop = 5f;
     private float _initialStationMusicTimer = 0f;
     private bool _initialStationMusicBool = false;
+    private ISawmill _sawmill = default!; //lobbymusic.cs has a sawmill call so i can't remove this????
 
     private ProtoId<SpaceBiomePrototype> _defaultBiomeProto = "BiomeDefault"; //which biome proto is the fallback for null?
 
@@ -119,8 +120,6 @@ public sealed partial class ContentAudioSystem
 
         if (_state.CurrentState is not GameplayState) // LuaM
             return;
-
-        WgUpdatePlanetMusic(); // WOLFGATE(Planets): planet soundscapes replace ordinary ambient music.
 
         if (_initialStationMusicBool)
         {
@@ -437,16 +436,6 @@ public sealed partial class ContentAudioSystem
             return;
         }
         // LuaM end
-
-        // WOLFGATE(Planets) START: no ordinary ambient music on a planet, whether a biome, grid, timer or combat-exit request asked.
-        if (!combatMode && WgOnPlanet())
-        {
-            DisableAmbientMusic();
-            _isCombatMusicPlaying = false;
-            _replayAmbientMusicBool = false;
-            return;
-        }
-        // WOLFGATE END
 
         _isCombatMusicPlaying = combatMode;
         FadeOut(_ambientMusicStream);

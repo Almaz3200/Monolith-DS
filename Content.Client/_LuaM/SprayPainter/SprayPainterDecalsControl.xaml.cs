@@ -1,4 +1,4 @@
-using Content.Client._LuaM.Decals;
+using System.Numerics;
 using Content.Client.SprayPainter;
 using Content.Client.Stylesheets;
 using Content.Shared.Decals;
@@ -74,11 +74,12 @@ public sealed partial class SprayPainterDecalsControl : Control
                 && !name.ToLowerInvariant().Contains(filter))
                 continue;
 
-            var button = new DecalPreviewButton(56)
+            var button = new TextureButton
             {
                 TextureNormal = _sprite.Frame0(decal.Sprite),
                 Name = decal.Name,
                 ToolTip = name,
+                Scale = new Vector2(2, 2),
                 Modulate = modulate,
             };
             button.OnPressed += DecalButtonOnPressed;

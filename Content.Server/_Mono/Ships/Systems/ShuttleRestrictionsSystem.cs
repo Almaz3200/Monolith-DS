@@ -6,7 +6,6 @@ using Content.Shared._Mono.Ships.Components;
 using Content.Shared._Mono.Shipyard;
 using Content.Shared._NF.Shipyard;
 using Content.Shared._NF.Shipyard.Prototypes; // Lua
-using Content.Shared._LuaM.Shipyard; // LuaM
 using Robust.Shared.Prototypes; // Lua
 using Robust.Shared.Timing;
 
@@ -22,7 +21,6 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
     [Dependency] private ShuttleDeedSystem _shuttleDeed = default!;
     [Dependency] private HyperwarRuleSystem _hyperwar = default!;
     [Dependency] private IPrototypeManager _proto = default!; // Lua
-    [Dependency] private VesselTierSystem _vesselTier = default!; // LuaM
 
     private TimeSpan _lastUpdate = TimeSpan.Zero;
     private readonly TimeSpan _interval = TimeSpan.FromMinutes(1);
@@ -88,38 +86,12 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
             return;
         }
 
-        // LuaM-start: tiered vessels share one limit per tier and faction instead of a limit each
-        if (!_hyperwar.HyperwarActive && _vesselTier.TryGetTierLimit(ev.Vessel.ID, out var tier))
-        {
-            var tierCount = 0;
-            var tierQuery = EntityQueryEnumerator<VesselComponent>();
-            while (tierQuery.MoveNext(out var uid, out var targetVessel))
-            {
-                if (!_vesselTier.TryGetTierLimit(targetVessel.VesselId, out var otherTier) || otherTier != tier)
-                    continue;
-
-                if (!IsCountedForLimit(uid))
-                    continue;
-
-                tierCount++;
-            }
-
-            if (tierCount >= tier.Limit)
-            {
-                ev.CancelReason = "shipyard-console-tier-limited";
-                ev.Cancel();
-            }
-
-            return;
-        }
-        // LuaM-end
-
         var limitActive = _hyperwar.HyperwarActive ? ev.Vessel.HyperwarLimitActive : ev.Vessel.LimitActive;
 
         var query = EntityQueryEnumerator<VesselComponent>();
         var shuttleCount = 0;
 
-        if (limitActive < 0) // LuaM
+        if (limitActive <= 0)
             return;
 
         while (query.MoveNext(out var uid, out var targetVessel))
@@ -128,8 +100,7 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
                 continue;
 
             // InactiveShipComponent isn't like a tag, it's more like ApcPowerReceiver. You need to check if it's inactive.
-            // if (!TryComp<ShipActivityComponent>(uid, out var inactivity) || inactivity.InactivePastThreshold) // LuaM
-            if (!IsCountedForLimit(uid)) // LuaM
+            if (!TryComp<ShipActivityComponent>(uid, out var inactivity) || inactivity.InactivePastThreshold)
                 continue;
 
             shuttleCount++;
@@ -162,12 +133,10 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
                 continue;
 
             var limitActive = _hyperwar.HyperwarActive ? proto.HyperwarLimitActive : proto.LimitActive;
-            var tierLimited = !_hyperwar.HyperwarActive && _vesselTier.TryGetTierLimit(vessel.VesselId, out _); // LuaM
-            if (limitActive < 0 && !tierLimited) // LuaM: && !tierLimited
+            if (limitActive <= 0)
                 continue;
 
-            // if (!TryComp<ShipActivityComponent>(uid, out var inactivity) || inactivity.InactivePastThreshold) // LuaM
-            if (!IsCountedForLimit(uid)) // LuaM
+            if (!TryComp<ShipActivityComponent>(uid, out var inactivity) || inactivity.InactivePastThreshold)
                 continue;
 
             limited[vessel.VesselId] = limited.GetValueOrDefault(vessel.VesselId) + 1;
@@ -176,17 +145,6 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
         return limited;
     }
     // Lua end
-
-    // LuaM-start
-    /// <summary>
-    /// Whether a shuttle takes a place in the vessel limits. A shuttle that was not checked for activity yet
-    /// (bought less than a minute ago) is active.
-    /// </summary>
-    private bool IsCountedForLimit(EntityUid uid)
-    {
-        return !TryComp<ShipActivityComponent>(uid, out var inactivity) || !inactivity.InactivePastThreshold;
-    }
-    // LuaM-end
 
     private bool IsActive(Entity<VesselComponent?> vessel)
     {

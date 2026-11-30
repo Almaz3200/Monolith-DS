@@ -139,7 +139,7 @@
   - type: Construction
     graph: bedNF
     node: mattress
-  # End Frontier # LuaM
+  # Frontier: break into cloth, not steel.
   - type: Destructible
     thresholds:
     - trigger:
@@ -197,9 +197,6 @@
     damage:
       types:
         Cold: -0.5
-  - type: Construction # LuaM
-    graph: bedNF # LuaM
-    node: PsychBed # LuaM
   - type: Destructible
     thresholds:
     - trigger:

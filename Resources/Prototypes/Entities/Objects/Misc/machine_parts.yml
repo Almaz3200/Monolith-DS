@@ -30,7 +30,6 @@
     # LuaM-end
     - type: Stack
       count: 1
-    - type: StackMagnet # LuaM: loose parts pull in parts of the same kind
 
 # Rating 1
 

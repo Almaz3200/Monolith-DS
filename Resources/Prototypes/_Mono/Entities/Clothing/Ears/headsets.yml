@@ -37,10 +37,8 @@
   components:
   - type: ContainerFill
     containers:
-      key_slots: # LuaM
-      - EncryptionKeyCommon
-      - EncryptionKeyNfsd
-      - EncryptionKeyCommand
+      key_slots:
+      - EncryptionKeyStationMaster
   - type: Sprite
     sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
   - type: Clothing

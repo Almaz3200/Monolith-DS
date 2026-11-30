@@ -35,7 +35,7 @@
     allowedTiles:
     - FloorRiverbed
     entities:
-    - CEWater # LuaM: CE water on every world
+    - MonoFloorWaterEntity
   # Fill layer
   # Base tiles
   - !type:BiomeTileLayer

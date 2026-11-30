@@ -1,5 +1,4 @@
 using System.Linq;
-using Content.Server._WG.PlanetPois; // WOLFGATE(PlanetPois)
 using Content.Server.Actions;
 using Content.Server.Body.Systems;
 using Content.Server.Chat;
@@ -254,8 +253,7 @@ namespace Content.Server.Zombies
                     }
                 }
 
-                if (_mobState.IsIncapacitated(entity, mobState) && !HasComp<ZombieComponent>(entity) && !HasComp<ZombieImmuneComponent>(entity)
-                    && !HasComp<WGInertZombieComponent>(args.User)) // WOLFGATE(PlanetPois): an inert zombie's kills do not rise
+                if (_mobState.IsIncapacitated(entity, mobState) && !HasComp<ZombieComponent>(entity) && !HasComp<ZombieImmuneComponent>(entity))
                 {
                     ZombifyEntity(entity);
                     args.BonusDamage = -args.BaseDamage;

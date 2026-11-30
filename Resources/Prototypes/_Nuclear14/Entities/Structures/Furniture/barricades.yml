@@ -10,12 +10,12 @@
     state: sandbag_single
   - type: Damageable
     damageModifierSet: Wood
-    damageContainer: StructuralInorganic # LuaM
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 120 # LuaM
+        damage: 500
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -60,12 +60,12 @@
     snapCardinals: true
   - type: Damageable
     damageModifierSet: Metallic
-    damageContainer: StructuralInorganic # LuaM
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 160 # LuaM
+        damage: 200
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -84,7 +84,6 @@
         layer:
         - TableLayer
         - BulletImpassable
-        - LowImpassable # LuaM
   - type: BarricadeBlock
     bidirectional: true
     omnidirectional: false
@@ -165,6 +164,9 @@
         - ItemMask
   - type: CollisionWake # not sure this is needed
     enabled: false
+  - type: Slippery
+    slipSound:
+      path: /Audio/Effects/fence_rattle1.ogg
 
 - type: entity
   parent: N14BarricadeSandbagSingle
@@ -178,7 +180,7 @@
     state: black
   - type: Damageable
     damageModifierSet: Metallic
-    damageContainer: StructuralInorganic # LuaM
+    damageContainer: Inorganic
   - type: BarricadeBlock
     bidirectional: true
     omnidirectional: false

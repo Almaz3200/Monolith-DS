@@ -277,11 +277,8 @@ namespace Content.Server.Chemistry.EntitySystems
             }
 
             // Ensure the number is valid.
-            // LuaM-start
-            if (message.Number == 0
-                || storage.Grid.GetArea() - _storageSystem.GetCumulativeItemAreas((container, storage)) < message.Number)
+            if (message.Number == 0 || !_storageSystem.HasSpace((container, storage)))
                 return;
-            // LuaM-end
 
             // Ensure the amount is valid.
             if (message.Dosage == 0 || message.Dosage > chemMaster.Comp.PillDosageLimit)

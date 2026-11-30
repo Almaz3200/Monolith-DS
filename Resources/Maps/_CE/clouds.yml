@@ -8,8 +8,7 @@ meta:
   entityCount: 1
 maps:
 - 1
-grids:
-- 1
+grids: []
 orphans: []
 nullspace: []
 tilemap:
@@ -42,6 +41,4 @@ entities:
         - 21.824879
         - 82.10312
     - type: CEZCloudLayer
-    - type: Roof
-    - type: MapGrid
 ...

@@ -16,10 +16,6 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-// LuaM-start
-using Content.Shared._LuaM.Performance;
-using Robust.Shared.Timing;
-// LuaM-end
 
 namespace Content.Server.Station.Systems;
 
@@ -34,12 +30,6 @@ public sealed partial class StationJobsSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private IEntityManager _entityManager = default!;
-    // LuaM-start
-    [Dependency] private IGameTiming _timing = default!;
-
-    private TimeSpan _jobsBroadcastInterval;
-    private TimeSpan _nextJobsBroadcast;
-    // LuaM-end
 
     /// <summary>
     /// The maximum number of slots allowed for any job.
@@ -55,7 +45,6 @@ public sealed partial class StationJobsSystem : EntitySystem
         SubscribeLocalEvent<StationJobsComponent, ComponentShutdown>(OnStationDeletion);
         SubscribeLocalEvent<PlayerJoinedLobbyEvent>(OnPlayerJoinedLobby);
         Subs.CVar(_configurationManager, CCVars.GameDisallowLateJoins, _ => UpdateJobsAvailable(), true);
-        Subs.CVar(_configurationManager, PerformanceCVars.JobsBroadcastInterval, v => _jobsBroadcastInterval = TimeSpan.FromSeconds(v), true); // LuaM
     }
 
     private void OnInit(Entity<StationJobsComponent> ent, ref ComponentInit args)
@@ -74,14 +63,8 @@ public sealed partial class StationJobsSystem : EntitySystem
     {
         if (_availableJobsDirty)
         {
-            // LuaM-start: no more often than the interval, and only to the lobby: the late join window lives there, players entering the lobby get the cache
-            if (_timing.RealTime < _nextJobsBroadcast)
-                return;
-
-            _nextJobsBroadcast = _timing.RealTime + _jobsBroadcastInterval;
             _cachedAvailableJobs = GenerateJobsAvailableEvent();
-            RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddWhere(session => session.AttachedEntity == null));
-            // LuaM-end
+            RaiseNetworkEvent(_cachedAvailableJobs, Filter.Empty().AddPlayers(_player.Sessions));
             _availableJobsDirty = false;
         }
     }

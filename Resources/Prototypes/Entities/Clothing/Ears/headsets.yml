@@ -52,7 +52,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-#      - EncryptionKeyCargo # LuaM: no supply key
+      - EncryptionKeyCargo
       - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/cargo.rsi
@@ -79,7 +79,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-#      - EncryptionKeyCargo # LuaM: no supply key
+      - EncryptionKeyCargo
 #      - EncryptionKeyCommand # Frontier
       - EncryptionKeyCommon
 

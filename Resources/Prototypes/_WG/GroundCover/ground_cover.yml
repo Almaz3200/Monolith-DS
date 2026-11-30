@@ -1,4 +1,0 @@
-- type: shader
-  id: WGGroundCover
-  kind: source
-  path: "/Textures/_WG/GroundCover/Shaders/ground_cover.swsl"

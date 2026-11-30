@@ -77,21 +77,7 @@ public abstract partial class SharedDoorSystem
 
     public void SetBoltsDown(Entity<DoorBoltComponent> ent, bool value, EntityUid? user = null, bool predicted = false)
     {
-        // LuaM-start
-        ent.Comp.BoltsDown = value;
-        Dirty(ent, ent.Comp);
-        UpdateBoltLightStatus(ent);
-
-        // used to reset the auto-close timer after unbolting
-        var ev = new DoorBoltsChangedEvent(value);
-        RaiseLocalEvent(ent.Owner, ev);
-
-        var sound = value ? ent.Comp.BoltDownSound : ent.Comp.BoltUpSound;
-        if (predicted)
-            Audio.PlayPredicted(sound, ent, user: user);
-        else
-            Audio.PlayPvs(sound, ent);
-        // LuaM-end
+        TrySetBoltDown(ent, value, user, predicted);
     }
 
     public bool TrySetBoltDown(
@@ -106,7 +92,19 @@ public abstract partial class SharedDoorSystem
         if (ent.Comp.BoltsDown == value)
             return false;
 
-        SetBoltsDown(ent, value, user, predicted); // LuaM
+        ent.Comp.BoltsDown = value;
+        Dirty(ent, ent.Comp);
+        UpdateBoltLightStatus(ent);
+
+        // used to reset the auto-close timer after unbolting
+        var ev = new DoorBoltsChangedEvent(value);
+        RaiseLocalEvent(ent.Owner, ev);
+
+        var sound = value ? ent.Comp.BoltDownSound : ent.Comp.BoltUpSound;
+        if (predicted)
+            Audio.PlayPredicted(sound, ent, user: user);
+        else
+            Audio.PlayPvs(sound, ent);
         return true;
     }
 

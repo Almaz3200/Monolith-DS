@@ -73,27 +73,11 @@ public sealed partial class MachineFrameSystem : EntitySystem
         }
         // End Frontier
 
-        var used = args.Used; // LuaM
         if (TryComp<StackComponent>(args.Used, out var stack))
         {
-            // LuaM-start: a stack that is no material requirement (research disks) fills a component or tag requirement one unit at a time
             if (TryInsertStack(uid, args.Used, component, stack))
-            {
                 args.Handled = true;
-                return;
-            }
-
-            if (!FillsGenericRequirement(component, args.Used))
-                return;
-
-            if (stack.Count > 1)
-            {
-                if (_stack.Split(args.Used, 1, Transform(uid).Coordinates, stack) is not { } unit)
-                    return;
-
-                used = unit;
-            }
-            // LuaM-end
+            return;
         }
 
         // Handle component requirements
@@ -104,17 +88,17 @@ public sealed partial class MachineFrameSystem : EntitySystem
 
             var registration = Factory.GetRegistration(compName);
 
-            if (!HasComp(used, registration.Type)) // LuaM: args.Used > used
+            if (!HasComp(args.Used, registration.Type))
                 continue;
 
             // Insert the entity, if it hasn't already been inserted
             if (!args.Handled)
             {
-                if (!_container.TryRemoveFromContainer(used, false, out var wasInContainer) && wasInContainer) // Goobstation - if it wasn't in container that's fine // LuaM: args.Used > used
+                if (!_container.TryRemoveFromContainer(args.Used, false, out var wasInContainer) && wasInContainer) // Goobstation - if it wasn't in container that's fine
                     return;
 
                 args.Handled = true;
-                if (!_container.Insert(used, component.PartContainer)) // LuaM: args.Used > used
+                if (!_container.Insert(args.Used, component.PartContainer))
                     return;
             }
 
@@ -128,7 +112,7 @@ public sealed partial class MachineFrameSystem : EntitySystem
         }
 
         // Handle tag requirements
-        if (!TryComp<TagComponent>(used, out var tagComp)) // LuaM: args.Used > used
+        if (!TryComp<TagComponent>(args.Used, out var tagComp))
             return;
 
         foreach (var (tagName, info) in component.TagRequirements)
@@ -142,11 +126,11 @@ public sealed partial class MachineFrameSystem : EntitySystem
             // Insert the entity, if it hasn't already been inserted
             if (!args.Handled)
             {
-                if (!_container.TryRemoveFromContainer(used, false, out var wasInContainer) && wasInContainer) // Goobstation // LuaM: args.Used > used
+                if (!_container.TryRemoveFromContainer(args.Used, false, out var wasInContainer) && wasInContainer) // Goobstation
                     return;
 
                 args.Handled = true;
-                if (!_container.Insert(used, component.PartContainer)) // LuaM: args.Used > used
+                if (!_container.Insert(args.Used, component.PartContainer))
                     return;
             }
 
@@ -160,31 +144,6 @@ public sealed partial class MachineFrameSystem : EntitySystem
             }
         }
     }
-
-    // LuaM-start
-    /// <summary>
-    /// Whether the entity can go towards an unfinished component or tag requirement of the frame.
-    /// </summary>
-    private bool FillsGenericRequirement(MachineFrameComponent component, EntityUid used)
-    {
-        foreach (var (compName, info) in component.ComponentRequirements)
-        {
-            if (component.ComponentProgress[compName] < info.Amount && HasComp(used, Factory.GetRegistration(compName).Type))
-                return true;
-        }
-
-        if (!TryComp<TagComponent>(used, out var tagComp))
-            return false;
-
-        foreach (var (tagName, info) in component.TagRequirements)
-        {
-            if (component.TagProgress[tagName] < info.Amount && _tag.HasTag(tagComp, tagName))
-                return true;
-        }
-
-        return false;
-    }
-    // LuaM-end
 
     /// <returns>Whether or not the function had any effect. Does not indicate success.</returns>
     private bool TryInsertBoard(EntityUid uid, EntityUid used, MachineFrameComponent component)
@@ -436,13 +395,12 @@ public sealed partial class MachineFrameSystem : EntitySystem
             }
             // End Frontier
 
-            // if (TryComp<StackComponent>(part, out var stack)) // LuaM
-            if (TryComp<StackComponent>(part, out var stack) && component.MaterialRequirements.ContainsKey(stack.StackTypeId)) // LuaM: other stacks (research disks) count towards tag requirements below
+            if (TryComp<StackComponent>(part, out var stack))
             {
                 var type = stack.StackTypeId;
 
-                // if (!component.MaterialRequirements.ContainsKey(type)) // LuaM
-                //     continue; // LuaM
+                if (!component.MaterialRequirements.ContainsKey(type))
+                    continue;
 
                 if (!component.MaterialProgress.ContainsKey(type))
                     component.MaterialProgress[type] = stack.Count;

@@ -1,9 +1,7 @@
 // Mono - Refactored into smaller subsystems
-using Content.Shared.Decals; // LuaM
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Utility; // LuaM
 using System.Linq;
 
 
@@ -109,21 +107,14 @@ public sealed partial class BiomeSystem
     {
         var loadedEntities = new Dictionary<EntityUid, Vector2i>();
         component.LoadedEntities.Add(chunk, loadedEntities);
-        WgOccupiedTiles(gridUid, grid, chunk); // WOLFGATE(Planets): nobody standing in a chunk as it loads is walled in
 
         ForEachTileInChunk(chunk, modified, indices =>
         {
             if (HasAnchoredEntity(gridUid, grid, indices))
                 return;
 
-            if (_wgOccupied.Contains(indices)) // WOLFGATE(Planets)
-                return;
-
             if (TryGetEntity(indices, component, (gridUid, grid), out var entPrototype))
             {
-                if (WgLayRoll(component, gridUid, grid, indices, entPrototype, loadedEntities)) // WOLFGATE(Planets): a planet's rock spawner is rolled here from its tile, so the rock unloads and comes back the same
-                    return;
-
                 var ent = Spawn(entPrototype, _mapSystem.GridTileToLocal(gridUid, grid, indices));
 
                 if (_xformQuery.TryGetComponent(ent, out var xform) && !xform.Anchored)
@@ -144,7 +135,8 @@ public sealed partial class BiomeSystem
         int seed,
         HashSet<Vector2i> modified)
     {
-        Dictionary<uint, Vector2i>? loadedDecals = null; // LuaM
+        var loadedDecals = new Dictionary<uint, Vector2i>();
+        component.LoadedDecals.Add(chunk, loadedDecals);
 
         _chunkLoaderDecals.Clear();
 
@@ -162,12 +154,9 @@ public sealed partial class BiomeSystem
         // Batch create
         foreach (var (decalId, coords) in _chunkLoaderDecals)
         {
-            // LuaM: the decal shifts by its offset, the tile check stays on its own tile
-            var offset = ProtoManager.TryIndex<DecalPrototype>(decalId, out var decalProto) ? decalProto.Offset : System.Numerics.Vector2.Zero;
-            if (_decals.TryAddDecal(new Decal(coords.Position + offset, decalId, null, Angle.Zero, 0, false), coords, out var dec))
+            if (_decals.TryAddDecal(decalId, coords, out var dec))
             {
                 var tilePos = _mapSystem.LocalToTile(gridUid, grid, coords);
-                loadedDecals ??= component.LoadedDecals.GetOrNew(chunk); // LuaM
                 loadedDecals.Add(dec, tilePos);
             }
         }

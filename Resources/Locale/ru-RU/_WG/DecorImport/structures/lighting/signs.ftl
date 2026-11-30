@@ -1,1 +1,0 @@
-﻿ent-BarSignLights = вывеска бара

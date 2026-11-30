@@ -83,9 +83,10 @@ public sealed partial class CEZLevelsSpeakingSystem : EntitySystem
         Timer.Spawn(MessageDelayMilliseconds,
             () =>
             {
-                // WOLFGATE(LiveFixes): the speaker can be deleted with its map before this fires
+                // LuaM-start
                 if (TerminatingOrDeleted(transmit))
                     return;
+                // LuaM-end
 
                 _chat.TrySendInGameICMessage(
                     transmit,

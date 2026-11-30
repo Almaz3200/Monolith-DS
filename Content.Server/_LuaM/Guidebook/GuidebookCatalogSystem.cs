@@ -18,7 +18,6 @@ using Content.Server._NF.GameRule;
 using Content.Server.GameTicking;
 using Content.Server.Maps;
 using Content.Shared._LuaM.Guidebook;
-using Content.Shared._LuaM.Shipyard;
 using Content.Shared._NF.Shipyard;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._NF.Shipyard.Prototypes;
@@ -46,7 +45,6 @@ internal sealed record GuidebookMappedEntity(
 public sealed partial class GuidebookCatalogSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private VesselTierSystem _vesselTier = default!;
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private GameTicker _gameTicker = default!;
@@ -245,7 +243,6 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
         {
             var path = vessel.ShuttlePath.ToRootedPath().ToString();
             var name = LocalizedText(vessel.LocName, vessel.Name);
-            var tierLimited = _vesselTier.TryGetTierLimit(vessel.ID, out var tier);
             var entry = new GuidebookVesselEntry
             {
                 Id = vessel.ID,
@@ -257,8 +254,7 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
                 Classes = vessel.Classes.Select(c => c.ToString()).ToList(),
                 Engines = vessel.Engines.Select(e => e.ToString()).ToList(),
                 RequireCrew = vessel.RequireCrew || vessel.Classes.Contains(VesselClass.Capital),
-                ActiveLimit = tierLimited ? tier.Limit : vessel.LimitActive,
-                LimitTier = tierLimited ? tier.Label : string.Empty,
+                ActiveLimit = vessel.LimitActive,
                 Price = vessel.Price,
                 Purchasable = vessel.Purchasable,
                 Vouchers = vouchers.Where(v => VoucherAllows(v.Voucher, vessel)).Select(v => v.ID).Order().ToList(),
