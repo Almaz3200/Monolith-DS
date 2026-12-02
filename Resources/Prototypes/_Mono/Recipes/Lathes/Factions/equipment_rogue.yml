@@ -51,7 +51,7 @@
   - ClothesNF
   - FactionEquipment
   parent: NFBaseMaskArmoredRecipe
-  result: ClothingMaskGasPDV # LuaM: ClothingMaskGasSyndicate > ClothingMaskGasPDV
+  result: ClothingMaskGasSyndicate
 
 - type: latheRecipe
   id: ClothingOuterVestWebRogue

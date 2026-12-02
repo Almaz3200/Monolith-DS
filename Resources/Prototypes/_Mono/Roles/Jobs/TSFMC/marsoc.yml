@@ -70,7 +70,7 @@
     ears: ClothingHeadsetAltTsfmcMarsoc
     gloves: ClothingHandsGlovesTacticalCombatBlack
     outerClothing: ClothingOuterHardsuitM86Mk4
-    suitstorage: JetpackVoidTSFFilled # LuaM
+    suitstorage: JetpackVoidFilled # LuaM
     shoes: ClothingShoesBootsMagAdv
     id: MarsocPDA
     pocket1: CrowbarPocket

@@ -35,7 +35,6 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
   - type: RandomSpawner
     prototypes:
     - SpawnDroneMote
@@ -47,7 +46,6 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
   - type: RandomSpawner
     prototypes:
     - SpawnDroneBasicSmall
@@ -60,7 +58,6 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
   - type: RandomSpawner
     prototypes:
     - SpawnDroneWasp
@@ -73,7 +70,6 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
   - type: EntityTableSpawner
     table: !type:NestedSelector
       tableId: DroneSpawnTableT2Middle
@@ -83,7 +79,6 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
   - type: EntityTableSpawner
     table: !type:NestedSelector
       tableId: DroneSpawnTableT2Far

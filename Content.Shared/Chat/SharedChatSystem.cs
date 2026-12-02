@@ -25,8 +25,7 @@ public abstract partial class SharedChatSystem : EntitySystem
     public const char AdminPrefix = ']';
     public const char WhisperPrefix = ',';
     public const char CollectiveMindPrefix = '+';
-    public const char DefaultChannelKey = 'р'; // LuaM: h > р
-    public const char DefaultChannelAltKey = 'h'; // LuaM: the old key keeps working
+    public const char DefaultChannelKey = 'h';
 
     public static readonly ProtoId<RadioChannelPrototype> CommonChannel = "Common";
 
@@ -176,7 +175,7 @@ public abstract partial class SharedChatSystem : EntitySystem
         channelKey = char.ToLower(channelKey);
         output = SanitizeMessageCapital(input[2..].TrimStart());
 
-        if (channelKey == DefaultChannelKey || channelKey == DefaultChannelAltKey) // LuaM
+        if (channelKey == DefaultChannelKey)
         {
             var ev = new GetDefaultRadioChannelEvent();
             RaiseLocalEvent(source, ev);

@@ -3,7 +3,7 @@
   price: 450 # LuaM
   storage:
     back:
-    - ClothingMaskGasNfsd # LuaM: ClothingMaskGasSecurity > ClothingMaskGasNfsd
+    - ClothingMaskGasSecurity
 
 - type: loadout
   id: TsfmcGaiter

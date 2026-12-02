@@ -152,7 +152,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     ///     The minimum height for this species
     /// </summary>
     [DataField]
-    public float MinHeight = 0.8f; // LuaM: match slider defaults
+    public float MinHeight = 0.79f;
 
     /// <summary>
     ///     The default height for this species
@@ -164,13 +164,13 @@ public sealed partial class SpeciesPrototype : IPrototype
     ///     The maximum height for this species
     /// </summary>
     [DataField]
-    public float MaxHeight = 1.2f; // LuaM
+    public float MaxHeight = 1.19f;
 
     /// <summary>
     ///     The minimum width for this species
     /// </summary>
     [DataField]
-    public float MinWidth = 0.8f; // LuaM
+    public float MinWidth = 0.85f;
 
     /// <summary>
     ///     The default width for this species
@@ -182,7 +182,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     ///     The maximum width for this species
     /// </summary>
     [DataField]
-    public float MaxWidth = 1.2f; // LuaM
+    public float MaxWidth = 1.15f;
 
     /// <summary>
     ///     The average height in centimeters for this species, used to calculate player facing height values in UI elements

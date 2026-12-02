@@ -3,12 +3,12 @@
   name: loadout-group-weapon
   minLimit: 0 # LuaM: 1 > 0
   loadouts:
-#  - FactionFrostLoadout # LuaM: the Frost comes in the station uplink set
+  - FactionFrostLoadout
   - FactionDrozdLoadout
   - FactionRiversongLoadout
   - FactionDragonfangLoadout
-#  fallbacks: # LuaM: the Frost was the fallback; nothing is forced with minLimit 0
-#  - FactionFrostLoadout
+  fallbacks:
+  - FactionFrostLoadout
 
 - type: loadoutGroup
   id: TsfmcFirearmCommand

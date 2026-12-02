@@ -1,9 +1,0 @@
-# VG magboots, free like the security ones.
-- type: loadout
-  id: ViperClothingShoesMagViper
-  hideEffects:
-  - !type:GroupLoadoutEffect
-    proto: ShoesCapableNF
-  price: 0
-  equipment:
-    shoes: ClothingShoesBootsMagViper

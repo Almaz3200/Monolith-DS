@@ -11,10 +11,6 @@
   # LuaM-start:
   - ArmorPlateStorageT4PDVRecipe
   - ClothingBackpackPDVTarkhanRecipe
-  - ClothingShoesBootsMagAdvPDVRecipe
-  - JetpackPDVRecipe
-  - JetpackVoidPDVRecipe
-  - ClothingShoesBootsSpeedPDVRecipe # the speed boots tech disk
   # LuaM-end
 
 - type: latheRecipePack
@@ -29,10 +25,10 @@
 - type: latheRecipePack
   id: MonoRogueWeaponsDynamicMelee
   recipes:
-  - EnergySwordPDVRecipe # LuaM: EnergySwordRogue > EnergySwordPDVRecipe
+  - EnergySwordRogue
   - EnergyDaggerRogue
   - HeavyBallisticShield
-  - TelescopicShieldPDVRecipe # LuaM: TelescopicShield > TelescopicShieldPDVRecipe
+  - TelescopicShield
   - HFSwordVT7
 
 - type: latheRecipePack
@@ -53,12 +49,6 @@
   - WeaponLightMachineGunL6Rogue
   - WeaponRifleBurnerRogue
   - WeaponLMGPKMSPDV # LuaM
-  - WeaponPistolHawk4PDV # LuaM
-  - WeaponLauncherChinaLakePDV # LuaM
-  # LuaM-start: grenades for the China Lake, the other ones are in DynamicAmmoRecipePack
-  - 40mmGrenadeFragmentationPDV
-  - 40mmGrenadeBatonPDV
-  # LuaM-end
 
 - type: latheRecipePack
   id: MonoRogueVouchersDynamic
@@ -76,11 +66,7 @@
 - type: latheRecipePack
   id: MonoRogueMiscDynamic
   recipes:
-  # LuaM-start: JawsOfLifeRogue > the PDV tools, the Syndicate jaws stay on the tech disk
-  - JawsOfLifePDVRecipe
-  - PowerDrillPDVRecipe
-  - WelderExperimentalPDVRecipe
-  # LuaM-end
+  - JawsOfLifeRogue
   - HyposprayRogue
   - AccessBreakerRogue
   - EmagRogue

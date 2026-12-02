@@ -149,7 +149,7 @@
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Head/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+    sprite: _Mono/Clothing/Head/Modsuits/rogue.rsi
   - type: Armor
     modifiers:
       coefficients:

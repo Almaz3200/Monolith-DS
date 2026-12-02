@@ -324,8 +324,6 @@ namespace Content.Server.Preferences.Managers
 
                 if (prefs != null)
                 {
-                    // LuaM: clean the refreshed copy like the first load does, or loadouts the game no longer allows come back
-                    prefs = SanitizePreferences(session, prefs, _dependencies);
                     prefsData.Prefs = prefs;
                     prefsData.PrefsLoaded = true;
 
