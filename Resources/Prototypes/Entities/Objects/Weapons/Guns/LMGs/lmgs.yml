@@ -119,14 +119,12 @@
   description: A rather traditionally made LMG with a pleasantly lacquered wooden pistol grip. Uses 7.62x39mm ammo. it serves as a remnant of humanity's greed and ambition during The Fracture.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi # LuaM: l6.rsi > l6_pdv.rsi, the CV-32 colours
+    sprite: Objects/Weapons/Guns/LMGs/l6.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-3
       map: ["enum.GunVisualLayers.Mag"]
-  - type: Clothing # LuaM
-    sprite: _LuaM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi
   - type: MagazineVisuals
     magState: mag
     steps: 4

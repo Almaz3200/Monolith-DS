@@ -1,8 +1,7 @@
 ent-BlastDoor = гермозатвор
     .desc = Имеется надпись "ОПАСНОСТЬ ВЗРЫВА".
-    .suffix = 3000 ХП
 ent-BlastDoorOpen = { ent-BlastDoor }
-    .suffix = Открытый, 3000 ХП
+    .suffix = Открытый
     .desc = { ent-BlastDoor.desc }
 ent-BlastDoorFrame = каркас гермозатвора
     .desc = { ent-BlastDoor.desc }

@@ -24,8 +24,7 @@ public sealed partial class HumanoidProfileEditor
 
         var width = Profile.Appearance.Width <= 0.005f ? 1f : Profile.Appearance.Width;
         var height = Profile.Appearance.Height <= 0.005f ? 1f : Profile.Appearance.Height;
-        var baseScale = _entManager.System<Content.Client.Humanoid.HumanoidAppearanceSystem>().GetBaseScale(PreviewDummy); // LuaM
-        _entManager.System<SpriteSystem>().SetScale((PreviewDummy, sprite), new Vector2(width, height) * baseScale);
+        _entManager.System<SpriteSystem>().SetScale((PreviewDummy, sprite), new Vector2(width, height));
         SpriteView.InvalidateMeasure();
     }
 

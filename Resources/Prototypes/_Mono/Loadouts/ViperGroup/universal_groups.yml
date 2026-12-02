@@ -105,16 +105,15 @@
   hidden: true # No point in showing this, it gets auto-selected.
   minLimit: 1
   loadouts:
-  - ViperClothingMaskGas # LuaM: MercenaryClothingMaskGasSecurity > ViperClothingMaskGas
+  - MercenaryClothingMaskGasSecurity
   fallbacks:
-  - ViperClothingMaskGas # LuaM: MercenaryClothingMaskGasSecurity > ViperClothingMaskGas
+  - MercenaryClothingMaskGasSecurity
 
 - type: loadoutGroup
   id: VGShoes
   name: loadout-group-contractor-shoes
   minLimit: 1
   loadouts:
-  - ViperClothingShoesMagViper # LuaM
   - MercenaryClothingShoesBootsJack
   - MercenaryClothingShoesBootsCombat
   - MercenaryClothingShoesMagSecurity

@@ -13,7 +13,7 @@
     pocket2: WeaponPistolMk58
     belt: ClothingBeltWebbingsNormalTSFMC
     neck: ClothingNeckIFFCyan
-    suitstorage: JetpackVoidTSFFilled # LuaM: suitStorage > suitstorage, slot names are case-sensitive; OxygenTankFilled > JetpackVoidTSFFilled
+    suitstorage: JetpackVoidFilled # LuaM: suitStorage > suitstorage, slot names are case-sensitive; OxygenTankFilled > JetpackVoidFilled
   inhand:
   - WeaponLMGMR8B
   - GunAttachmentGripErebusLAM
@@ -32,9 +32,9 @@
     - PinpointerUniversal
     # LuaM-start: overwatch, the MARSOC kit tools and the ERT medical pouch
     - TSFHandheldOverwatchConsole
-    - JawsOfLifeTSF
-    - PowerDrillTSF
-    - WelderExperimentalTSF
+    - JawsOfLife
+    - PowerDrill
+    - WelderExperimental
     - HandHeldMassScanner
     - MedicalPouchFilledERT
     - ArmorPlateStorageBlueSpace

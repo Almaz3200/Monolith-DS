@@ -54,7 +54,6 @@
   loadouts:
   - MonoSecurityGuardNeckGaiter
   - MonoSecurityGuardNeckGaiterRed
-  - MonoSecurityGuardGasMask # LuaM
   fallbacks:
   - MonoSecurityGuardNeckGaiter
 
@@ -71,15 +70,6 @@
   storage:
     back:
     - ClothingMaskNeckGaiterRed
-
-# LuaM-start: the Colossus security gas mask
-- type: loadout
-  id: MonoSecurityGuardGasMask
-  price: 450
-  storage:
-    back:
-    - ClothingMaskGasColossus
-# LuaM-end
 
 - type: loadoutGroup
   id: MonoSecurityGuardHud

@@ -2,26 +2,26 @@ ent-WallRivetedOutpost = { ent-WallRiveted }
     .desc = { ent-WallRiveted.desc }
     .suffix = АВАНПОСТ
 
-ent-WallReinforcedOutpost = станционная укреплённая стена
+ent-WallReinforcedOutpost = { ent-WallReinforced }
     .desc = { ent-WallReinforced.desc }
-    .suffix = АВАНПОСТ, 30000 ХП
+    .suffix = АВАНПОСТ
 
-ent-WallReinforcedDiagonalOutpost = станционная укреплённая стена
+ent-WallReinforcedDiagonalOutpost = { ent-WallReinforcedDiagonal }
     .desc = { ent-WallReinforcedDiagonal.desc }
-    .suffix = Диагональ, АВАНПОСТ, 10000 ХП
+    .suffix = Диагональ, АВАНПОСТ
 
-ent-WallPlastitaniumOutpost = станционная пластитановая стена
+ent-WallPlastitaniumOutpost = { ent-WallPlastitaniumIndestructible }
     .desc = { ent-WallPlastitaniumIndestructible.desc }
-    .suffix = АВАНПОСТ, 30000 ХП
+    .suffix = АВАНПОСТ
 
-ent-WallPlastitaniumDiagonalOutpost = станционная пластитановая стена
+ent-WallPlastitaniumDiagonalOutpost = { ent-WallPlastitaniumDiagonal }
     .desc = { ent-WallPlastitaniumDiagonal.desc }
-    .suffix = Диагональ, АВАНПОСТ, 30000 ХП
+    .suffix = Диагональ, АВАНПОСТ
 
-ent-WallPlastitaniumCapital = капитальная пластитановая стена
+ent-WallPlastitaniumCapital = { ent-WallPlastitaniumIndestructible }
     .desc = { ent-WallPlastitaniumIndestructible.desc }
-    .suffix = КАПИТАЛ, 13300 ХП
+    .suffix = КАПИТАЛ, 20к
 
-ent-WallPlastitaniumDiagonalCapital = капитальная пластитановая стена
+ent-WallPlastitaniumDiagonalCapital = { ent-WallPlastitaniumDiagonal }
     .desc = { ent-WallPlastitaniumDiagonal.desc }
-    .suffix = Диагональ, КАПИТАЛ, 13300 ХП
+    .suffix = Диагональ, КАПИТАЛ, 20к

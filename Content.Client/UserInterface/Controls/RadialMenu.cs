@@ -3,7 +3,6 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using System.Linq;
 using System.Numerics;
-using Content.Client._LuaM.UserInterface.Hud; // LuaM
 using Content.Shared.Input;
 using Robust.Client.Graphics;
 using Robust.Shared.Input;
@@ -11,7 +10,7 @@ using Robust.Shared.Input;
 namespace Content.Client.UserInterface.Controls;
 
 [Virtual]
-public class RadialMenu : BaseWindow, IWindowPopoutExcluded // LuaM: no popout button
+public class RadialMenu : BaseWindow
 {
     /// <summary>
     /// Contextual button used to traverse through previous layers of the radial menu
@@ -184,11 +183,8 @@ public class RadialMenu : BaseWindow, IWindowPopoutExcluded // LuaM: no popout b
         if (_path.Count > 0 && ContextualButton != null && BackButtonStyleClass != null)
             ContextualButton.SetOnlyStyleClass(BackButtonStyleClass);
 
-        OnLayerChanged(); // LuaM
         return result;
     }
-
-    protected virtual void OnLayerChanged() { } // LuaM
 
     public void ReturnToPreviousLayer()
     {
@@ -215,8 +211,6 @@ public class RadialMenu : BaseWindow, IWindowPopoutExcluded // LuaM: no popout b
         // Set the style class of the button
         if (_path.Count == 0 && ContextualButton != null && CloseButtonStyleClass != null)
             ContextualButton.SetOnlyStyleClass(CloseButtonStyleClass);
-
-        OnLayerChanged(); // LuaM
     }
 }
 

@@ -5102,7 +5102,7 @@ entities:
     - type: Transform
       pos: 12.5,-56.5
       parent: 1
-- proto: BlastDoorPlastitaniumCapital
+- proto: BlastDoor
   entities:
   - uid: 546
     components:
