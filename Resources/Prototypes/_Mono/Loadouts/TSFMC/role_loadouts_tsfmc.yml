@@ -162,10 +162,10 @@
   - TsfmcGloves
   - TsfmcBackpackColonel # LuaM: TsfmcBackpack > TsfmcBackpackColonel, only the former MARSOC bag
   - TsfmcOuterClothingColonel
-  - TsfmcShoes
+  - TsfmcShoesColonel # LuaM: TsfmcShoes > TsfmcShoesColonel, the M-94 magboots as well
   - TsfmcFace
   - TsfmcBalaclava
-  - TsfmcGlassesColonel
+#  - TsfmcGlassesColonel # LuaM: the colonel's glasses come in the station uplink set
   - TsfmcBelt
   - TsfmcEarsCommander
   - NfsdBoxSurvival
